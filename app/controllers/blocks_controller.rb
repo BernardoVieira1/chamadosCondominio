@@ -68,9 +68,4 @@ class BlocksController < ApplicationController
       params.require(:block).permit(:name, :floors, :units_per_floor)
     end
 
-    def require_admin
-      if (current_user.role != "admin")
-        redirect_to root_path, alert: "Acesso negado."
-      end
-    end
 end

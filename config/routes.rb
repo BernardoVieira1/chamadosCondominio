@@ -4,7 +4,13 @@ Rails.application.routes.draw do
   resources :blocks
   get "home/index"
   devise_for :users, skip: [:registrations]
-  resources :users
+  resources :users do
+    member do
+      post :assign
+      delete :unassign
+    end
+  end
+  
   root to: "home#index"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

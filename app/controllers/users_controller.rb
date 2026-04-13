@@ -1,5 +1,6 @@
 class UsersController < ApplicationController
-  before_action :set_user, only: [:show, :edit, :update, :destroy]
+  before_action :set_user, only: [:show, :edit, :update, :destroy, :assign, :unassign ]
+  before_action :require_admin
 
   def index
     @users = User.all
@@ -37,6 +38,26 @@ class UsersController < ApplicationController
     redirect_to users_path, notice: "Usuário deletado com sucesso!"
   end
 
+  def assign
+    unit = Unit.find(params[:unit_id])
+    
+    if @user.assign_unit(unit)
+      redirect_to user_path(@user), notice: "Unidade vinculada com sucesso!"
+    else
+      redirect_to user_path(@user), alert: "Não foi possível vincular a unidade."
+    end
+  end
+
+  def unassign
+    unit = Unit.find(params[:unit_id])
+    
+    if @user.unassign_unit(unit)
+      redirect_to user_path(@user), notice: "Unidade removida com sucesso!"
+    else
+      redirect_to user_path(@user), alert: "Não foi possível remover a unidade."
+    end
+  end
+  
   private
 
   def set_user

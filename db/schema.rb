@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_04_13_014900) do
+ActiveRecord::Schema[7.2].define(version: 2026_04_13_115218) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -20,6 +20,15 @@ ActiveRecord::Schema[7.2].define(version: 2026_04_13_014900) do
     t.integer "units_per_floor"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "unit_residents", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "unit_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["unit_id"], name: "index_unit_residents_on_unit_id"
+    t.index ["user_id"], name: "index_unit_residents_on_user_id"
   end
 
   create_table "units", force: :cascade do |t|
@@ -44,5 +53,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_04_13_014900) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "unit_residents", "units"
+  add_foreign_key "unit_residents", "users"
   add_foreign_key "units", "blocks"
 end

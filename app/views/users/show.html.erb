@@ -1,11 +1,35 @@
 <p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
 
 <p><strong>Email:</strong> <%= @user.email %></p>
 <p><strong>Perfil:</strong> <%= @user.role.humanize %></p>
 
-<div>
-  <%= link_to "Edit this user", edit_user_path(@user) %> |
-  <%= link_to "Back to users", users_path %>
+<% if @user.morador? %>
+  <h3>Unidades Vinculadas</h3>
 
-  <%= button_to "Destroy this user", @user, method: :delete %>
+  <% if @user.units.any? %>
+    <ul>
+      <% @user.units.each do |unit| %>
+        <li>
+          <%= unit.identifier %>
+          <%= button_to "Remover", unassign_user_path(@user, unit_id: unit.id), method: :delete %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Nenhuma unidade vinculada.</p>
+  <% end %>
+
+  <h3>Vincular Nova Unidade</h3>
+
+  <%= form_with url: assign_user_path(@user), method: :post do |form| %>
+    <%= form.select :unit_id, Unit.all.map { |u| [u.identifier, u.id] } %>
+    <%= form.submit "Vincular" %>
+  <% end %>
+<% end %>
+
+<div>
+  <%= link_to "Editar", edit_user_path(@user) %> |
+  <%= link_to "Voltar", users_path %>
+  <%= button_to "Deletar", @user, method: :delete, data: { turbo_confirm: "Tem certeza?" } %>
 </div>
