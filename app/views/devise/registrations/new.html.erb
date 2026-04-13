@@ -21,6 +21,11 @@
     <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
   </div>
 
+  <div class="field">
+    <p><%= f.label :role %></p>
+    <p><%= f.number_field :role, autofocus: true %></p>
+  </div>
+
   <div class="actions">
     <%= f.submit "Sign up" %>
   </div>

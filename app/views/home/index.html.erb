@@ -1,2 +1,9 @@
-<h1>Home#index</h1>
-<p>Find me in app/views/home/index.html.erb</p>
+<% if user_signed_in? %>
+    <%= button_to "Sair", destroy_user_session_path, method: :delete %>
+<% end %>
+<h1>Home</h1>
+
+
+<%= link_to "Blocos" , blocks_path%>
+<%= link_to "Unidades" , units_path%>
+<%= link_to "Usuarios" , users_path%>

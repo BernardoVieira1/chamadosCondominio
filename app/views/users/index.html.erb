@@ -1,0 +1,29 @@
+<h1>Usuários</h1>
+
+<%= link_to "Novo Usuário", new_user_path %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Email</th>
+      <th>Perfil</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.email %></td>
+        <td><%= user.role %></td>
+        <td>
+          <%= link_to "Ver", user_path(user) %>
+          <%= link_to "Editar", edit_user_path(user) %>
+          <%= link_to "Deletar", user_path(user), data: { turbo_method: :delete, turbo_confirm: "Tem certeza?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Voltar", root_path %>

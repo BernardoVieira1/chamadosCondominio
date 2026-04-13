@@ -1,0 +1,38 @@
+<%= form_with model: @user do |form| %>
+
+  <% if @user.errors.any? %>
+    <div>
+      <% @user.errors.full_messages.each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Nome" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :email, "Email" %>
+    <%= form.email_field :email %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Senha" %>
+    <%= form.password_field :password %>
+  </div>
+
+  <div>
+    <%= form.label :password_confirmation, "Confirmar Senha" %>
+    <%= form.password_field :password_confirmation %>
+  </div>
+
+  <div>
+    <%= form.label :role, "Perfil" %>
+    <%= form.select :role, User.roles.keys.map { |r| [r.humanize, r] } %>
+  </div>
+
+  <%= form.submit "Salvar" %>
+
+<% end %>
