@@ -1,4 +1,4 @@
-<%= form_with(model: ticket) do |form| %>
+<%= form_with(model: ticket, multipart: true) do |form| %>
   <% if ticket.errors.any? %>
     <div style="color: red">
       <h2><%= pluralize(ticket.errors.count, "erro") %> impediu o chamado de ser salvo:</h2>
@@ -30,8 +30,8 @@
   </div>
 
   <div>
-    <%= form.label :attachment, "Anexo", style: "display: block" %>
-    <%= form.file_field :attachment %>
+    <%= form.label :attachments, "Anexo", style: "display: block" %>
+    <%= form.file_field :attachments, multiple: true %>
   </div>
 
   <div>

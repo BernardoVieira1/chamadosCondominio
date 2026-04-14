@@ -2,6 +2,10 @@
 
 <%= render @ticket %>
 
+<% @ticket.attachments.each do |attachment| %>
+  <%= image_tag rails_blob_path(attachment), style: "width: 200px" %>
+<% end %>
+
 <% @comments.each do |comment| %>
   <p><strong><%= comment.user.email %>:</strong> <%= comment.message %></p>
   <small><%= comment.created_at %></small>

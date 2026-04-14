@@ -85,6 +85,6 @@ class TicketsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def ticket_params
-      params.require(:ticket).permit(:unit_id, :ticket_type_id, :description, :ticket_status_id, :closed_at, :closed_by_id)
+      params.require(:ticket).permit(:unit_id, :ticket_type_id, :description, :ticket_status_id, :closed_at, :closed_by_id, attachments: [])
     end
 end
