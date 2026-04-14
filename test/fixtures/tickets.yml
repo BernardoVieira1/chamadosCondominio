@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  ticket_status: one
+  unit: one
+  user: one
+  ticket_type: one
+  closed_at: 2026-04-13
+  description: MyText
+
+two:
+  ticket_status: two
+  unit: two
+  user: two
+  ticket_type: two
+  closed_at: 2026-04-13
+  description: MyText

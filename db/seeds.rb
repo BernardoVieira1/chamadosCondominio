@@ -13,3 +13,10 @@ User.create!(
   password_confirmation: '123456',
   role: :admin
 )
+
+TicketStatus.create!(
+  "Não Iniciado"  
+  "Em Andamento"
+  "Concluído"
+  "Atrasado"
+)

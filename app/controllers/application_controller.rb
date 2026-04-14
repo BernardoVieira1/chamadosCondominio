@@ -6,4 +6,16 @@ class ApplicationController < ActionController::Base
   def require_admin
     redirect_to root_path, alert: "Acesso negado." unless current_user.role == "admin"
   end
+
+  def require_morador_or_admin
+    unless current_user.morador? || current_user.admin?
+      redirect_to root_path, alert: "Acesso negado." 
+    end
+  end
+
+  def require_colaborador_or_admin
+    unless current_user.colaborador? || current_user.admin?
+      redirect_to root_path, alert: "Acesso negado." 
+    end
+  end
 end

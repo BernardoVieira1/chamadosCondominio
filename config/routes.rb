@@ -1,4 +1,12 @@
 Rails.application.routes.draw do
+  resources :ticket_statuses
+  resources :ticket_types
+
+  resources :tickets do
+    member do
+      patch :close
+    end
+  end
   
   resources :units
   resources :blocks

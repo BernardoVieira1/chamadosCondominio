@@ -1,0 +1,22 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Tickets" %>
+
+<h1>Tickets</h1>
+<div style="display: flex; flex-direction: column;" >
+  <%= link_to "Status de chamado" , ticket_statuses_path%>
+  <%= link_to "Tipos de chamado" , ticket_types_path%>
+</div>
+
+<div id="tickets">
+  <h1>Chamados abertos</h1>
+  <% @tickets.each do |ticket| %>
+    <%= render ticket %>
+    <p>
+      <%= link_to "Show this ticket", ticket %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "voltar", root_path %>
+<%= link_to "Novo Chamado", new_ticket_path %>
