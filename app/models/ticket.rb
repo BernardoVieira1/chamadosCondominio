@@ -1,4 +1,5 @@
 class Ticket < ApplicationRecord
+  has_many :comments
   belongs_to :ticket_status
   belongs_to :unit
   belongs_to :user

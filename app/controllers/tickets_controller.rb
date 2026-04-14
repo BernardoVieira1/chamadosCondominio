@@ -1,7 +1,7 @@
 class TicketsController < ApplicationController
   before_action :set_ticket, only: %i[ show edit update destroy close]
   before_action :require_morador_or_admin, only: [:new, :create]
-  before_action :require_colaborador_or_admin, only: [ :close]
+  before_action :require_colaborador_or_admin, only: [:close ]
   # GET /tickets or /tickets.json
   def index
     @tickets = Ticket.all
@@ -80,6 +80,7 @@ class TicketsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_ticket
       @ticket = Ticket.find(params[:id])
+      @comments = @ticket.comments.order(:created_at)
     end
 
     # Only allow a list of trusted parameters through.

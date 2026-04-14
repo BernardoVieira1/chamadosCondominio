@@ -2,6 +2,21 @@
 
 <%= render @ticket %>
 
+<% @comments.each do |comment| %>
+  <p><strong><%= comment.user.email %>:</strong> <%= comment.message %></p>
+  <small><%= comment.created_at %></small>
+<% end %> 
+
+<h3>Adicionar Comentário</h3>
+
+<%= form_with model: [@ticket, Comment.new] do |form| %>
+  <div>
+    <%= form.label :message, "Mensagem" %>
+    <%= form.text_area :message %>
+  </div>
+  <%= form.submit "Comentar" %>
+<% end %> 
+
 <div>
   <%= button_to "Fechar Chamado", close_ticket_path(@ticket), method: :patch %>
   <%= link_to "Edit this ticket", edit_ticket_path(@ticket) %> |
