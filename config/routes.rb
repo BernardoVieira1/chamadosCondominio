@@ -17,6 +17,8 @@ Rails.application.routes.draw do
     member do
       post :assign
       delete :unassign
+      post :assign_ticket_type
+      delete :unassign_ticket_type
     end
   end
   

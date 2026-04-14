@@ -1,5 +1,5 @@
 class UsersController < ApplicationController
-  before_action :set_user, only: [:show, :edit, :update, :destroy, :assign, :unassign ]
+  before_action :set_user, only: [:show, :edit, :update, :destroy, :assign, :unassign, :assign_ticket_type, :unassign_ticket_type ]
   before_action :require_admin
 
   def index
@@ -36,6 +36,24 @@ class UsersController < ApplicationController
   def destroy
     @user.destroy
     redirect_to users_path, notice: "Usuário deletado com sucesso!"
+  end
+
+  def assign_ticket_type
+    ticket_type = TicketType.find(params[:ticket_type_id])
+    if @user.assign_ticket_type(ticket_type)
+      redirect_to user_path(@user), notice: "Tipo de chamado vinculado!"
+    else
+      redirect_to user_path(@user), alert: "Não foi possível vincular."
+    end
+  end
+
+  def unassign_ticket_type
+    ticket_type = TicketType.find(params[:ticket_type_id])
+    if @user.unassign_ticket_type(ticket_type)
+      redirect_to user_path(@user), notice: "Tipo de chamado removido!"
+    else
+      redirect_to user_path(@user), alert: "Não foi possível remover."
+    end
   end
 
   def assign

@@ -1,8 +1,34 @@
 <p style="color: green"><%= notice %></p>
 <p style="color: red"><%= alert %></p>
 
+<p><strong>Nome:</strong> <%= @user.name %></p>
 <p><strong>Email:</strong> <%= @user.email %></p>
+<p><strong>Telefone:</strong> <%= @user.phone %></p>
 <p><strong>Perfil:</strong> <%= @user.role.humanize %></p>
+
+<% if @user.colaborador? %>
+  <h3>Tipos de Chamado Vinculados</h3>
+
+  <% if @user.ticket_types.any? %>
+    <ul>
+      <% @user.ticket_types.each do |ticket_type| %>
+        <li>
+          <%= ticket_type.name %>
+          <%= button_to "Remover", unassign_ticket_type_user_path(@user, ticket_type_id: ticket_type.id), method: :delete %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Nenhum tipo vinculado.</p>
+  <% end %>
+
+  <h3>Adicionar Tipo</h3>
+
+  <%= form_with url: assign_ticket_type_user_path(@user), method: :post do |form| %>
+    <%= form.select :ticket_type_id, TicketType.all.map { |t| [t.name, t.id] } %>
+    <%= form.submit "Adicionar" %>
+  <% end %>
+<% end %>
 
 <% if @user.morador? %>
   <h3>Unidades Vinculadas</h3>

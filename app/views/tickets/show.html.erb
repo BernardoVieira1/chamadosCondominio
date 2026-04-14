@@ -3,7 +3,17 @@
 <%= render @ticket %>
 
 <% @ticket.attachments.each do |attachment| %>
-  <%= image_tag rails_blob_path(attachment), style: "width: 200px" %>
+  <% if attachment.content_type.start_with?("image/") %>
+    <%= image_tag rails_blob_path(attachment) , style: "width: 200px" %>
+  
+  <% elsif attachment.content_type.start_with?("video/") %>
+    <video width="320" controls>
+      <source src="<%= rails_blob_path(attachment) %>">
+    </video>
+  
+  <% else %>
+    <%= link_to attachment.filename, rails_blob_path(attachment, disposition: "attachment") %>
+  <% end %>
 <% end %>
 
 <% @comments.each do |comment| %>

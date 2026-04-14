@@ -1,12 +1,25 @@
 class User < ApplicationRecord
   has_many :unit_residents
   has_many :units, through: :unit_residents
+  
+  has_many :collaborator_ticket_types
+  has_many :ticket_types, through: :collaborator_ticket_types
 
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
   
   enum role: { admin: 0, colaborador: 1, morador: 2 }
 
+  def assign_ticket_type(ticket_type)
+    return false unless colaborador?
+    collaborator_ticket_types.create(ticket_type: ticket_type)
+  end
+  
+  def unassign_ticket_type(ticket_type)
+    return false unless colaborador?
+    collaborator_ticket_types.create(ticket_type: ticket_type).destroy
+  end
+  
   def assign_unit(unit)
     return false unless morador?
     unit_residents.create(unit: unit)
