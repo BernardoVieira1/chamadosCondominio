@@ -22,13 +22,12 @@ default: &default
 
 development:
   <<: *default
-  database: teste_chamados_condominio_development
+  database: <%= ENV['DB_DATABASE'] %>
 
-  username: bernardo
-  host: localhost
-  password: 1234
-  port: 5432
-
+  username:   <%= ENV['DB_USERNAME'] %>
+  host: <%= ENV['DB_HOST'] %>
+  password: <%= ENV['DB_PASSWORD'] %>
+  port: <%= ENV['DB_PORT'] %>
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
