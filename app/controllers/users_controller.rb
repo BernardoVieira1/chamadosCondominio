@@ -49,6 +49,9 @@ class UsersController < ApplicationController
 
   def unassign_ticket_type
     ticket_type = TicketType.find(params[:ticket_type_id])
+    puts "ticket_type"
+    puts ticket_type
+    puts "ticket_type"
     if @user.unassign_ticket_type(ticket_type)
       redirect_to user_path(@user), notice: "Tipo de chamado removido!"
     else

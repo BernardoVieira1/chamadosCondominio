@@ -1,40 +1,79 @@
-<p style="color: green"><%= notice %></p>
+<p style="color: green">
+  <%= notice %>
+</p>
 
-<%= render @ticket %>
+<div style="display: flex; align-items: center; justify-content: space-between;">
 
-<% @ticket.attachments.each do |attachment| %>
-  <% if attachment.content_type.start_with?("image/") %>
-    <%= image_tag rails_blob_path(attachment) , style: "width: 200px" %>
-  
-  <% elsif attachment.content_type.start_with?("video/") %>
-    <video width="320" controls>
-      <source src="<%= rails_blob_path(attachment) %>">
-    </video>
-  
-  <% else %>
-    <%= link_to attachment.filename, rails_blob_path(attachment, disposition: "attachment") %>
+  <h2>Detalhes do chamado | <%= @ticket.ticket_status.name %></h2>
+  <div style="display: flex; gap: 5px;">
+  <% if current_user.admin? || current_user.colaborador? %>
+    <% unless @ticket.ticket_status.is_final? %>
+      <%= form_with url: update_status_ticket_path(@ticket), method: :patch do |form| %>
+        <%= form.select :ticket_status_id, TicketStatus.all.map { |s| [s.name, s.id] }, { selected:
+          @ticket.ticket_status_id } %>
+          <%= form.submit "Atualizar Status" , data: { turbo_confirm: "Tem certeza que deseja alterar o status?" } %>
+        <% end %>
+      <% else %>
+        <p style="color: green"><strong>Chamado concluído.</strong></p>
+      <% end %>
+  <% end %>
+    <div style="display: flex;">
+      <%= link_to "Voltar", tickets_path %>
+
+      <%if current_user.admin?%>
+        <%= button_to "Edit this ticket" , edit_ticket_path(@ticket) %> |
+      <%end%>
+      
+      <%if current_user.admin?%>
+        <%= button_to "Destroy this ticket" , @ticket, method: :delete %>
+      <%end%>
+
+    </div>
+  </div>
+
+</div>
+
+<div style="display: flex; gap:10px" >
+  <div style="border: 1px solid; border-color: black; border-radius: 10px; padding: 10px; ">
+    <%= render @ticket %>
+  </div>
+  <div style="border: 1px solid; border-color: black; border-radius: 10px; padding: 10px; " >
+    <div style="" >
+      <h3 style="margin: 0; padding: 0;" >Anexos</h3>
+      <% @ticket.attachments.each do |attachment| %>
+        <% if attachment.content_type.start_with?("image/") %>
+          <%= image_tag rails_blob_path(attachment) , style: "width: 200px" %>
+
+          <% elsif attachment.content_type.start_with?("video/") %>
+            <video width="320" controls>
+              <source src="<%= rails_blob_path(attachment) %>">
+            </video>
+
+          <% else %>
+            <%= link_to attachment.filename, rails_blob_path(attachment, disposition: "attachment" ) %>
+          <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>
+<h3>Comentarios</h3>
+<div style="border: 1px solid; border-color: black; border-radius: 10px; padding: 0px 10px;">
+  <% @comments.each do |comment| %>
+  <p>
+    <strong><%= comment.user.name %> | <%= comment.user.role.humanize%> :</strong>
+    <%= comment.message %>
+  </p>
+  <p style="margin-top: -20px ; font-size: 14px; " >
+    <%= comment.created_at.strftime("%d/%m %H:%M")%>
+  </p>
+  <% end %>
+</div>
+<% if !@ticket.ticket_status.is_final? %>
+<%= form_with model: [@ticket, Comment.new] do |form| %>
+  <div style="display: flex; align-items: center; flex-direction: colum;" >
+    <%= form.label :message, "Comentar:" %>
+    <%= form.text_field :message %>
+    <%= form.submit "Comentar" %>
+  </div>
   <% end %>
 <% end %>
-
-<% @comments.each do |comment| %>
-  <p><strong><%= comment.user.email %>:</strong> <%= comment.message %></p>
-  <small><%= comment.created_at %></small>
-<% end %> 
-
-<h3>Adicionar Comentário</h3>
-
-<%= form_with model: [@ticket, Comment.new] do |form| %>
-  <div>
-    <%= form.label :message, "Mensagem" %>
-    <%= form.text_area :message %>
-  </div>
-  <%= form.submit "Comentar" %>
-<% end %> 
-
-<div>
-  <%= button_to "Fechar Chamado", close_ticket_path(@ticket), method: :patch %>
-  <%= link_to "Edit this ticket", edit_ticket_path(@ticket) %> |
-  <%= link_to "Back to tickets", tickets_path %>
-
-  <%= button_to "Destroy this ticket", @ticket, method: :delete %>
-</div>

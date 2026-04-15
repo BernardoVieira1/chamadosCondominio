@@ -16,6 +16,16 @@
     <%= form.text_field :name %>
   </div>
 
+   <div>
+    <%= form.label :is_default, "Status Padrão?" %>
+    <%= form.check_box :is_default %>
+  </div>
+
+  <div>
+    <%= form.label :is_final, "Status Final?" %>
+    <%= form.check_box :is_final %>
+  </div>
+
   <div>
     <%= form.submit %>
   </div>

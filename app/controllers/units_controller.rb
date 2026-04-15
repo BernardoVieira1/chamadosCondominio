@@ -1,10 +1,16 @@
 class UnitsController < ApplicationController
   before_action :set_unit, only: %i[ show edit update destroy ]
-  before_action :require_admin
+  before_action :require_morador_or_admin
 
   # GET /units or /units.json
   def index
-    @units = Unit.all
+    if current_user.morador?
+      @units = current_user.units
+    elsif current_user.admin?
+      @units = Unit.all
+    else
+      redirect_to root_path
+    end
   end
 
   # GET /units/1 or /units/1.json

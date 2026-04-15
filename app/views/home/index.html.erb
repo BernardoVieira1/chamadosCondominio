@@ -1,10 +1,9 @@
-<% if user_signed_in? %>
-    <%= button_to "Sair", destroy_user_session_path, method: :delete %>
-<% end %>
-<h1>Home</h1>
-<div style="display: flex; flex-direction: column;" >
-    <%= link_to "Gerenciar Chamados" , tickets_path%>
 
+<h1>Sistema de Chamados</h1>
+<div style="display: flex; flex-direction: column;" >
+
+
+    <%= link_to "Gerenciar Chamados" , tickets_path%>
 
     <%= link_to "Blocos" , blocks_path%>
     <%= link_to "Unidades" , units_path%>

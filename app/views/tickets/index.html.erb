@@ -2,21 +2,78 @@
 
 <% content_for :title, "Tickets" %>
 
-<h1>Tickets</h1>
+<% if current_user.admin? %>
+<h1>Criar status</h1>
 <div style="display: flex; flex-direction: column;" >
   <%= link_to "Status de chamado" , ticket_statuses_path%>
   <%= link_to "Tipos de chamado" , ticket_types_path%>
 </div>
+<% end %>
 
 <div id="tickets">
-  <h1>Chamados abertos</h1>
-  <% @tickets.each do |ticket| %>
-    <%= render ticket %>
-    <p>
-      <%= link_to "Show this ticket", ticket %>
-    </p>
-  <% end %>
+<h1>Chamados</h1>
+<%= link_to "Voltar" , root_path%>
+<% if !current_user.colaborador? %>
+<%= link_to "Novo Chamado", new_ticket_path %>
+<% end %>
+
+<%= form_with url: tickets_path, method: :get, local: true do %>
+  <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+
+    <%= select_tag :morador_id,
+      options_from_collection_for_select(User.morador.all, :id, :name, params[:morador_id]),
+      include_blank: "Todos os moradores" %>
+    
+    <% if current_user.admin?%>
+    <%= select_tag :colaborador_id,
+      options_from_collection_for_select(User.colaborador.all, :id, :name, params[:colaborador_id]),
+      include_blank: "Todos os colaboradores" %>
+    <%end%>
+
+    <%= select_tag :status_id,
+      options_from_collection_for_select(TicketStatus.all, :id, :name, params[:status_id]),
+      include_blank: "Todos os status" %>
+    <%= select_tag :type_ticket_id,
+      options_from_collection_for_select(TicketType.all, :id, :name, params[:type_ticket_id]),
+      include_blank: "Todos os tipos" %>
+
+    <%= date_field_tag :start_date, params[:start_date] %>
+    <%= date_field_tag :end_date, params[:end_date] %>
+
+    <%= submit_tag "Filtrar" %>
+  </div>
+<% end %>
+
+<table >
+  <thead>
+    <tr>
+      <th>Unidade</th>
+      <th>Morador</th>
+      <th>Tipo</th>
+      <th>Status</th>
+      <th>Criado em</th>
+      <th>Conclusão</th>
+      <th>Resolvido por</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @tickets.each do |ticket| %>
+      <tr>
+        <td><%= ticket.unit.identifier %></td>
+        <td><%= ticket.user.name %></td>
+        <td><%= ticket.ticket_type.name %></td>
+        <td><%= ticket.ticket_status.name %></td>
+        <td><%= ticket.created_at.strftime("%d/%m/%Y") %></td>
+        <td><%= ticket.closed_at&.strftime("%d/%m/%Y") %></td>
+        <td><%= ticket.closed_by&.name %></td>
+        <td>
+          <%= link_to "Ver Chamado", ticket_path(ticket) %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
 </div>
 
-<%= link_to "voltar", root_path %>
-<%= link_to "Novo Chamado", new_ticket_path %>
+

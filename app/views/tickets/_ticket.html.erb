@@ -1,37 +1,39 @@
 <div id="<%= dom_id ticket %>">
-  <p>
-    <strong>Ticket status:</strong>
-    <%= ticket.ticket_status_id %>
-  </p>
+  <table>
+    <tr>
+      <th>Apartamento</th>
+      <td><%= ticket.unit.identifier %></td>
+    </tr>
 
-  <p>
-    <strong>Unit:</strong>
-    <%= ticket.unit_id %>
-  </p>
+    <tr>
+      <th>Criado por</th>
+      <td><%= ticket.user.name %></td>
+    </tr>
+    <tr>
 
-  <p>
-    <strong>User:</strong>
-    <%= ticket.user_id %>
-  </p>
+    <tr>
+      <th>Status</th>
+      <td><%= ticket.ticket_status.name %></td>
+    </tr>
+    
+    <tr>
+      <th>Tipo Chamado</th>
+      <td><%= ticket.ticket_type.name %></td>
+    </tr>
 
-  <p>
-    <strong>Ticket type:</strong>
-    <%= ticket.ticket_type_id %>
-  </p>
+    <tr>
+      <th>Conclusão</th>
+      <td><%= ticket.closed_at %></td>
+    </tr>
 
-  <p>
-    <strong>Closed at:</strong>
-    <%= ticket.closed_at %>
-  </p>
+    <tr>
+      <th>Descrição</th>
+      <td><%= ticket.description %></td>
+    </tr>
 
-  <p>
-    <strong>Description:</strong>
-    <%= ticket.description %>
-  </p>
-  
-  <p>
-    <strong>closed_by_id:</strong>
-    <%= ticket.closed_by_id %>
-  </p>
-
+    <tr>
+      <th>Resolvido por</th>
+      <td><%= ticket.closed_by&.name %></td>
+    </tr>
+  </table>
 </div>

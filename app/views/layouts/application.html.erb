@@ -13,17 +13,23 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-  <body>
-
+  <body style="margin: 0; padding: 0;" >
+    <header style="background-color: rgb(34, 137, 240); padding: 5px 10px; display: flex;  justify-content: space-between; align-items: center; ">
+      <% if user_signed_in? %>
+        <h3>Bem Vindo! <%= current_user.name %></h3>
+        <%= button_to "Sair", destroy_user_session_path, method: :delete %>
+      <%else%>
+        <h3>Sistema de Chamados</h3>
+      <% end %>
+    </header>
     <p class="notice"><%= notice %></p>
     <p class="alert"><%= alert %></p>
-        
-    <%= yield %>
+    <main style="padding: 0px 10px;" >
+      <%= yield %>
+    </main>
 
   </body>
 </html>

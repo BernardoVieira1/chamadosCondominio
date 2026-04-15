@@ -1,18 +1,21 @@
 Rails.application.routes.draw do
   resources :ticket_statuses
   resources :ticket_types
-  
+
   resources :tickets do
     resources :comments
     member do
       patch :close
+      patch :update_status
     end
   end
-  
+
   resources :units
   resources :blocks
   get "home/index"
-  devise_for :users, skip: [:registrations]
+
+  devise_for :users, skip: [ :registrations ]
+
   resources :users do
     member do
       post :assign
@@ -21,7 +24,7 @@ Rails.application.routes.draw do
       delete :unassign_ticket_type
     end
   end
-  
+
   root to: "home#index"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

@@ -5,6 +5,9 @@ class User < ApplicationRecord
   has_many :collaborator_ticket_types
   has_many :ticket_types, through: :collaborator_ticket_types
 
+  has_many :tickets, through: :units
+
+
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
   
@@ -17,7 +20,7 @@ class User < ApplicationRecord
   
   def unassign_ticket_type(ticket_type)
     return false unless colaborador?
-    collaborator_ticket_types.create(ticket_type: ticket_type).destroy
+    collaborator_ticket_types.find_by(ticket_type: ticket_type).destroy
   end
   
   def assign_unit(unit)
