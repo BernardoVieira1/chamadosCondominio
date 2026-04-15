@@ -18,12 +18,12 @@
 
   <div>
     <%= form.label :floors, style: "display: block" %>
-    <%= form.number_field :floors %>
+    <%= form.number_field :floors, disabled: @block.units_per_floor? %>
   </div>
 
   <div>
     <%= form.label :units_per_floor, style: "display: block" %>
-    <%= form.number_field :units_per_floor %>
+    <%= form.number_field :units_per_floor, disabled: @block.units_per_floor? %>
   </div>
 
   <div>

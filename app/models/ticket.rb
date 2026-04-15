@@ -7,8 +7,8 @@ class Ticket < ApplicationRecord
   belongs_to :closed_by, class_name: "User", optional: true
   has_many_attached :attachments
   validate :attachment_content_type
-  
-  
+  validates :description, presence: true
+
   def attachment_content_type
     attachments.each do |attachment|
       unless attachment.content_type.start_with?("image/", "video/")
@@ -16,6 +16,4 @@ class Ticket < ApplicationRecord
       end
     end
   end
-
 end
-

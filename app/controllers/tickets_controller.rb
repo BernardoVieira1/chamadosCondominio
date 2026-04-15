@@ -129,8 +129,22 @@ class TicketsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_ticket
-      @ticket = Ticket.find(params[:id])
+      if current_user.morador?
+        @ticket = current_user.tickets.find(params[:id])
+
+      elsif current_user.colaborador?
+        @ticket = Ticket.joins(:ticket_type)
+                        .where(ticket_types: { id: current_user.ticket_types })
+                        .find(params[:id])
+
+      else
+        @ticket = Ticket.find(params[:id])
+      end
+
       @comments = @ticket.comments.order(:created_at)
+
+    rescue ActiveRecord::RecordNotFound
+      redirect_to tickets_path, alert: "Você não tem acesso a esse chamado"
     end
 
     # Only allow a list of trusted parameters through.

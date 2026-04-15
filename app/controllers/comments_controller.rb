@@ -1,5 +1,4 @@
 class CommentsController < ApplicationController
-
   def create
     @ticket = Ticket.find(params[:ticket_id])
     @comment = Comment.new(use_params)
@@ -11,16 +10,15 @@ class CommentsController < ApplicationController
         format.html { redirect_to @ticket, notice: "Comment was successfully created." }
         format.json { render :show, status: :created, location: @comment }
       else
-        format.html { render :new, status: :unprocessable_entity }
+        format.html { redirect_to @ticket, alert: "Comentário não pode ser vazio" }
         format.json { render json: @comment.errors, status: :unprocessable_entity }
       end
     end
   end
-  
-  private 
+
+  private
 
   def use_params
     params.require(:comment).permit(:message)
   end
-
 end

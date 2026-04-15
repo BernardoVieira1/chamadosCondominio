@@ -2,6 +2,7 @@ class TicketStatus < ApplicationRecord
   validate :only_one_default
   validate :only_one_final
   validate :not_both_default_and_final
+  validates :name, presence: true
 
   private
 
@@ -22,5 +23,4 @@ class TicketStatus < ApplicationRecord
       errors.add(:base, "um status não pode ser padrão e final ao mesmo tempo")
     end
   end
-
 end
