@@ -8,15 +8,17 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 User.create!(
+  name: "admin",
+  phone: "84988887777",
   email: 'admin@gmail.com',
   password: '123456',
   password_confirmation: '123456',
   role: :admin
 )
 
-TicketStatus.create!(
-  "Não Iniciado"  
-  "Em Andamento"
-  "Concluído"
-  "Atrasado"
-)
+TicketStatus.create!([
+  { name: "Não Iniciado", is_default: true },
+  { name: "Em Andamento" },
+  { name: "Concluído", is_final: true },
+  { name: "Atrasado" }
+])
