@@ -134,8 +134,9 @@ O sistema cria automaticamente:
 - Status padrão: "Aberto"
 - Status de conclusão: "Concluído"
 
-### Diagrama
-[imagem ERD]
+### Diagrama ERD
+<img width="700"  alt="ERD_DB" src="https://github.com/user-attachments/assets/ee4e212a-4c3b-4906-a394-3bdc242ec150" />
+
 
 # Tipos de Usuários
 
