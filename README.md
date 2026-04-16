@@ -69,7 +69,16 @@ bundle install
 cp .env.example .env
 ```
 Edite o arquivo `.env` com as variáveis necessárias
+```
+RAILS_ENV=development
 
+POSTGRES_DB=teste_chamados_condominio_development
+POSTGRES_PASSWORD=postgres
+POSTGRES_USER=postgres
+DB_HOST=db
+DB_PORT=5432
+
+```
 ### Configurar banco de dados
 Criar, migrar e popular o banco:
 ```bash
@@ -100,7 +109,16 @@ cd chamadosCondominio
 cp .env.example .env
 ```
 Edite o arquivo `.env` com as variáveis necessárias
+```
+RAILS_ENV=development
 
+POSTGRES_DB=teste_chamados_condominio_development
+POSTGRES_PASSWORD=postgres
+POSTGRES_USER=postgres
+DB_HOST=db
+DB_PORT=5432
+
+```
 ### Subir a aplicação
 
 ```bash
