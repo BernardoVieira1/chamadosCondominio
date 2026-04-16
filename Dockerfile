@@ -11,14 +11,12 @@ RUN apt-get update -qq && \
 
 WORKDIR /app
 
-# Install application gems
 COPY Gemfile Gemfile.lock ./
-
 RUN bundle install
 
-# Copy application code
 COPY . .
 
-# Start the server
+RUN SECRET_KEY_BASE=placeholder bundle exec rails assets:precompile
+
 EXPOSE 3000
 CMD ["bash", "-c", "bundle exec rails server -b 0.0.0.0"]
