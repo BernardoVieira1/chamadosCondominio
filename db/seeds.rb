@@ -7,16 +7,25 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-User.create!(
-  email: 'admin@gmail.com',
-  password: '123456',
-  password_confirmation: '123456',
-  role: :admin
-)
 
-TicketStatus.create!(
-  "Não Iniciado"  
-  "Em Andamento"
-  "Concluído"
-  "Atrasado"
-)
+User.find_or_create_by!(email: 'admin@gmail.com') do |user|
+  user.name = "admin"
+  user.phone = "84988887777"
+  user.password = '123456'
+  user.password_confirmation = '123456'
+  user.role = :admin
+end
+
+statuses = [
+  { name: "Não Iniciado", is_default: true, is_final: false },
+  { name: "Em Andamento", is_default: false, is_final: false },
+  { name: "Concluído",    is_default: false, is_final: true },
+  { name: "Atrasado",     is_default: false, is_final: false }
+]
+
+statuses.each do |attrs|
+  TicketStatus.find_or_create_by!(name: attrs[:name]) do |status|
+    status.is_default = attrs[:is_default]
+    status.is_final = attrs[:is_final]
+  end
+end

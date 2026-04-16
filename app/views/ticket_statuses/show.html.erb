@@ -3,8 +3,8 @@
 <%= render @ticket_status %>
 
 <div>
-  <%= link_to "Edit this ticket status", edit_ticket_status_path(@ticket_status) %> |
-  <%= link_to "Back to ticket statuses", ticket_statuses_path %>
+  <%= link_to "Editar Status", edit_ticket_status_path(@ticket_status) %> |
+  <%= link_to "Voltar", ticket_statuses_path %>
 
-  <%= button_to "Destroy this ticket status", @ticket_status, method: :delete %>
+  <%= button_to "Apagar Status", @ticket_status, method: :delete %>
 </div>

@@ -12,21 +12,21 @@
   <% end %>
 
   <div>
-    <%= form.label :name, style: "display: block" %>
+    <%= form.label :name, "Nome", style: "display: block" %>
     <%= form.text_field :name %>
   </div>
 
   <div>
-    <%= form.label :floors, style: "display: block" %>
+    <%= form.label :floors, "Quantidade de andares", style: "display: block" %>
     <%= form.number_field :floors, disabled: @block.units_per_floor? %>
   </div>
 
   <div>
-    <%= form.label :units_per_floor, style: "display: block" %>
+    <%= form.label :units_per_floor, "Apartamentos por andar" , style: "display: block" %>
     <%= form.number_field :units_per_floor, disabled: @block.units_per_floor? %>
   </div>
 
   <div>
-    <%= form.submit %>
+    <%= form.submit "Criar bloco" %>
   </div>
 <% end %>

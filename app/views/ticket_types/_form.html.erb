@@ -12,16 +12,16 @@
   <% end %>
 
   <div>
-    <%= form.label :name, style: "display: block" %>
+    <%= form.label :name,"Nome", style: "display: block" %>
     <%= form.text_field :name %>
   </div>
 
   <div>
-    <%= form.label :max_limit, style: "display: block" %>
+    <%= form.label :max_limit,"Tempo para resolução", style: "display: block" %>
     <%= form.number_field :max_limit %>
   </div>
 
   <div>
-    <%= form.submit %>
+    <%= form.submit "Criar Tipo" %>
   </div>
 <% end %>
