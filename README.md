@@ -1,23 +1,36 @@
 # Sistema de Gerenciamento de Chamados para Condomínio
 
-Este projeto foi desenvolvido como solução para o desafio técnico descrito no documento fornecido , com o objetivo de criar um sistema de gerenciamento de chamados para condomínios.
+Este projeto foi desenvolvido como solução para o desafio técnico descrito no documento fornecido, com o objetivo de criar um sistema de gerenciamento de chamados para condomínios.
 
 A aplicação permite o gerenciamento de:
 
 * Estrutura do condomínio (blocos, andares e unidades)
 * Usuários (administradores, colaboradores e moradores)
 * Chamados (criação, acompanhamento e finalização)
-* Anexos e Comentários em chamados 
+* Anexos e comentários em chamados 
 
 ### Tecnologias Utilizadas
 
-* **Backend / Frontend:** Ruby on Rails (MVC)
+* **Backend e Frontend:** Ruby on Rails (MVC)
 * **Banco de dados:** PostgreSQL
 * **Autenticação:** Devise
 * **Upload de arquivos:** Active Storage
 * **Containerização:** Docker + Docker Compose
 * **Deploy:** Render e Neon (PostgreSQL)
 
+## Decisões Técnicas
+
+### Autenticação
+Foi utilizado o Devise para autenticação por ser uma solução já consolidada no Rails, oferecendo login seguro, controle de sessão e recursos prontos como current_user e authenticate_user!.
+
+### Modelagem de Usuários
+Foi adotada uma única tabela users com um campo role, já que todos os tipos de usuário compartilham os mesmos dados de autenticação. O controle de acesso é feito na aplicação, mantendo a estrutura simples sem perder segurança.
+
+### Status dos Chamados
+Os status possuem dois campos, um para indicar o início e outro para indicar a conclusão. Isso permite que o administrador tenha liberdade para configurar os fluxos, mantendo sempre um começo e um fim bem definidos. Também existem validações para evitar conflitos.
+
+### Anexos
+Foi utilizado o Active Storage para gerenciar os arquivos dos chamados. Isso permite o upload de arquivos sem precisar alterar a estrutura da tabela principal, mantendo o modelo mais limpo.
 
 # Como Executar o Projeto
 
@@ -50,12 +63,12 @@ cd chamadosCondominio
 bundle install
 ```
 
-### Configurar as variavis de ambiente
+### Configurar as variáveis de ambiente
 
 ```bash
 cp .env.example .env
 ```
-Edite o arquivo `.env` com as variaveis necessárias
+Edite o arquivo `.env` com as variáveis necessárias
 
 ### Configurar banco de dados
 Criar, migrar e popular o banco:
@@ -81,12 +94,12 @@ git clone https://github.com/BernardoVieira1/chamadosCondominio
 cd chamadosCondominio
 ```
 
-### Configurar as variavis de ambiente
+### Configurar as variáveis de ambiente
 
 ```bash
 cp .env.example .env
 ```
-Edite o arquivo `.env` com as variaveis necessárias
+Edite o arquivo `.env` com as variáveis necessárias
 
 ### Subir a aplicação
 
@@ -96,7 +109,7 @@ docker compose up
 
 # Acesso ao sistema
 
-Após executar o sistema ele estará disponivel em:
+Após executar o sistema ele estará disponível em:
 
 ```
 http://localhost:3000
@@ -112,23 +125,17 @@ Ambos podem ser acessados com essas credenciais padrões:
 
 # Banco de dados
 
-Como pré-requisito foi ultilizado o **postgreSQL** e as **migrations do Rails** que são executadas automaticamente durante o setup do container, garantindo a criação do banco do zero.
-Foi ultlizado o Active storage que cria tabelas no banco para salvar as referencias 
+Como pré-requisito foi utilizado o **postgreSQL** e as **migrations do Rails** que são executadas automaticamente durante o setup do container, garantindo a criação do banco do zero.
+Foi utlizado o Active storage que cria tabelas no banco para salvar as referências 
+
+## Seeds
+O sistema cria automaticamente:
+- 1 usuário administrador
+- Status padrão: "Aberto"
+- Status de conclusão: "Concluído"
+
 ### Diagrama
 [imagem ERD]
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 # Tipos de Usuários
 
@@ -160,13 +167,14 @@ Responsável pela operação dos chamados:
 Usuário final do sistema:
 
 * Abertura de chamados
-* Visualizar unidadea vinculadas
+* Visualizar unidades vinculadas
 * Inclusão de descrição e anexos
 * Comentários em chamados próprios
 
 
 # Estrutura do Condomínio
 
+### Blocos e unidades
 O sistema permite o cadastro de blocos com:
 
 * Identificação do bloco
@@ -181,12 +189,13 @@ A partir dessas informações:
 ### Gestão de Usuários
 
 * Cadastro de usuários
-* Definição de perfis (admin, colaborador, morador)
+* Definição de perfis (admin, colaborador e morador)
 * Associação de moradores a unidades
+* Associação de colaboradores a tipos de chamado
 
 ### Gestão de Chamados
 
-* Criação de chamados por moradores
+* Criação de chamados por moradores ou administradores
 * Definição de:
   
   * Tipo
@@ -216,17 +225,17 @@ A partir dessas informações:
 * Histórico completo de interações
 * Regras de acesso:
 
-    * Moradores → apenas seus chamados/unidades
+    * Moradores → Apenas seus chamados/unidades
     * Admins → Todos os chamados
-    * Colaboradores → conforme os tipos de chamados atribuidos a ele
+    * Colaboradores → Conforme os tipos de chamados atribuidos a ele
 
 ### Anexos
 
 * Upload de arquivos via Active Storage
-* Imagem ou Video
+* Imagem ou Vídeo
 * Associação com chamados
 
-## 🔐 Controle de Acesso
+## Controle de Acesso
 
 A autenticação e autorização são gerenciadas com **Devise**, garantindo:
 
@@ -234,87 +243,14 @@ A autenticação e autorização são gerenciadas com **Devise**, garantindo:
 * Restrição de rotas por perfil
 * Controle de permissões baseado em tipo de usuário
 
----
 
-## 🧠 Regras de Negócio Importantes
+## Regras de Negócio
 
-* Chamados sempre iniciam com um **status padrão**
+* Chamados sempre iniciam com um **status padrão definido pelo administrador**
 * Apenas **administradores e colaboradores** podem alterar status
 * A **data de finalização** é registrada automaticamente ao concluir
 * Moradores só interagem com:
 
   * Seus chamados
   * Unidades vinculadas
-
----
-
-## 🗄️ Modelagem de Dados
-
-### 📌 Principais entidades
-
-* Users
-* Blocks
-* Units
-* Tickets (Chamados)
-* TicketTypes
-* Statuses
-* Comments
-* Attachments (Active Storage)
-
----
-
-## 🧩 Diagrama ERD
-
-> (Adicionar aqui o diagrama ERD do banco)
-
-Sugestão:
-
-* Pode usar ferramentas como:
-
-  * dbdiagram.io
-  * draw.io
-  * rails-erd
-
----
-
-## 🔄 Versionamento de Banco
-
-* Utilização de **migrations do Rails**
-* Permite:
-
-  * Criação do banco do zero
-  * Versionamento de alterações
-  * Reprodutibilidade do ambiente
-
----
-
-
-## 📌 Possíveis Melhorias Futuras
-
-* Implementação de testes (RSpec)
-* Auditoria de ações
-* Notificações (email ou push)
-* Dashboard com métricas
-* Melhorias de UX/UI
-
----
-
-## 📝 Considerações Finais
-
-O sistema atende aos requisitos propostos no desafio, incluindo:
-
-* Controle de acesso por perfil
-* Modelagem relacional consistente
-* Gestão completa de chamados
-* Estrutura escalável e organizada
-
-A documentação pode ser expandida com:
-
-* Decisões arquiteturais
-* Problemas enfrentados
-* Melhorias implementadas
-
----
-
-
 
