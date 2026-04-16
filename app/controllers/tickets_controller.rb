@@ -92,20 +92,22 @@ class TicketsController < ApplicationController
   end
 
   def update_status
-  new_status = TicketStatus.find(params[:ticket_status_id])
+    new_status = TicketStatus.find(params[:ticket_status_id])
 
     if new_status.is_final?
-      final_status = TicketStatus.find_by(is_final: true)
-      @ticket.update(
-        ticket_status: final_status,
+      if @ticket.update_columns(
+        ticket_status_id: new_status.id,
         closed_at: Time.current,
-        closed_by: current_user
+        closed_by_id: current_user.id
       )
-      redirect_to @ticket, notice: "Chamado finalizado com sucesso!"
+        redirect_to @ticket, notice: "Chamado finalizado com sucesso!"
+      else
+        redirect_to @ticket, alert: "Não foi possível finalizar o chamado."
+      end
       return
     end
 
-    if @ticket.update(ticket_status: new_status)
+    if @ticket.update_columns(ticket_status_id: new_status.id)
       redirect_to @ticket, notice: "Status atualizado com sucesso!"
     else
       redirect_to @ticket, alert: "Não foi possível atualizar o status."
@@ -115,10 +117,10 @@ class TicketsController < ApplicationController
   def close
     final_status = TicketStatus.find_by(is_final: true)
 
-    if @ticket.update(
-      ticket_status: final_status,
+    if @ticket.update_columns(
+      ticket_status_id: final_status.id,
       closed_at: Time.current,
-      closed_by: current_user
+      closed_by_id: current_user.id
     )
       redirect_to @ticket, notice: "Chamado finalizado com sucesso!"
     else

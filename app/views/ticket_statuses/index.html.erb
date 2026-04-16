@@ -3,15 +3,17 @@
 <% content_for :title, "Ticket statuses" %>
 
 <h1>Status dos chamados</h1>
-
+<div>
+  <%= link_to "voltar", root_path %>
+  <%= link_to "New ticket status", new_ticket_status_path %>
+</div>
+<hr>
 <div id="ticket_statuses">
   <% @ticket_statuses.each do |ticket_status| %>
     <%= render ticket_status %>
     <p>
-      <%= link_to "Show this ticket status", ticket_status %>
+      <%= link_to "Ver status", ticket_status %>
     </p>
   <% end %>
 </div>
 
-<%= link_to "voltar", root_path %>
-<%= link_to "New ticket status", new_ticket_status_path %>

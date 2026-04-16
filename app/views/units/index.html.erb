@@ -2,16 +2,16 @@
 
 <% content_for :title, "Units" %>
 
-<h1>Units</h1>
-
+<h1>Unidades</h1>
+<p>Unidades criadas automaticamente por blocos</p>
 <div id="units">
   <% @units.each do |unit| %>
     <%= render unit %>
     <p>
-      <%= link_to "Show this unit", unit %>
+      <%= link_to "Ver unidade", unit %>
     </p>
   <% end %>
 </div>
 
 <%= link_to "voltar", root_path %>
-<%= link_to "New unit", new_unit_path %>
+

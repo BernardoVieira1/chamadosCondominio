@@ -9,10 +9,10 @@
   <% if current_user.admin? || current_user.colaborador? %>
     <% unless @ticket.ticket_status.is_final? %>
       <%= form_with url: update_status_ticket_path(@ticket), method: :patch do |form| %>
-        <%= form.select :ticket_status_id, TicketStatus.all.map { |s| [s.name, s.id] }, { selected:
-          @ticket.ticket_status_id } %>
-          <%= form.submit "Atualizar Status" , data: { turbo_confirm: "Tem certeza que deseja alterar o status?" } %>
-        <% end %>
+        <%= select_tag :ticket_status_id,
+              options_from_collection_for_select(TicketStatus.all, :id, :name, @ticket.ticket_status_id) %>
+        <%= form.submit "Atualizar Status", data: { turbo_confirm: "Tem certeza que deseja alterar o status?" } %>
+      <% end %>
       <% else %>
         <p style="color: green"><strong>Chamado concluído.</strong></p>
       <% end %>

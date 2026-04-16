@@ -2,17 +2,17 @@
 
 <% content_for :title, "Blocks" %>
 
-<h1>Blocks</h1>
+<h1>Blocos</h1>
 
 <div id="blocks">
   <% @blocks.each do |block| %>
     <%= render block %>
     <p>
-      <%= link_to "Show this block", block %>
+      <%= link_to "Ver Bloco", block %>
     </p>
   <% end %>
 </div>
 
 <%= link_to "Voltar", root_path %>
-<%= link_to "New block", new_block_path %>
+<%= link_to "Novo Bloco", new_block_path %>
 
