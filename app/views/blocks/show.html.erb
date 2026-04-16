@@ -3,8 +3,8 @@
 <%= render @block %>
 
 <div>
-  <%= link_to "Edit this block", edit_block_path(@block) %> |
-  <%= link_to "Back to blocks", blocks_path %>
+  <%= link_to "Editar bloco", edit_block_path(@block) %> |
+  <%= link_to "Voltar", blocks_path %>
 
-  <%= button_to "Destroy this block", @block, method: :delete %>
+  <%= button_to "Apagar block", @block, method: :delete %>
 </div>

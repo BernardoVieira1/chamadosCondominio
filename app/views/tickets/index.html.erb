@@ -2,20 +2,28 @@
 
 <% content_for :title, "Tickets" %>
 
-<% if current_user.admin? %>
-<h1>Criar status</h1>
-<div style="display: flex; flex-direction: column;" >
-  <%= link_to "Status de chamado" , ticket_statuses_path%>
-  <%= link_to "Tipos de chamado" , ticket_types_path%>
-</div>
-<% end %>
+
 
 <div id="tickets">
-<h1>Chamados</h1>
-<%= link_to "Voltar" , root_path%>
-<% if !current_user.colaborador? %>
-<%= link_to "Novo Chamado", new_ticket_path %>
-<% end %>
+
+<div style="margin-bottom: 10px;">
+
+  <h1>Chamados</h1>
+  <div>
+    <%= link_to "Voltar" , root_path%>
+    <% if !current_user.colaborador? %>
+    <%= link_to "Novo Chamado", new_ticket_path %>
+    <% end %>
+    <% if current_user.admin? %>
+    
+      <%= link_to "Status de chamado" , ticket_statuses_path%>
+      <%= link_to "Tipos de chamado" , ticket_types_path%>
+ 
+    <% end %>
+  </div>
+</div>
+
+
 
 <%= form_with url: tickets_path, method: :get, local: true do %>
   <div style="display: flex; gap: 10px; margin-bottom: 15px;">
@@ -66,9 +74,10 @@
         <td><%= ticket.user.name %></td>
         <td><%= ticket.ticket_type.name %></td>
         <td><%= ticket.ticket_status.name %></td>
-        <td style="color: <%= ticket.created_at < ticket.ticket_type.max_limit.hour.ago ? 'red' : 'black' %>;">
+        <td style="color: <%= ticket.created_at < ticket.ticket_type.max_limit.hour.ago && !ticket.ticket_status.is_final ? 'red' : 'black'%>;">
           <%= ticket.created_at.strftime("%d/%m/%Y") %>
         </td>
+        
         <td><%= ticket.closed_at&.strftime("%d/%m/%Y") %></td>
         <td><%= ticket.closed_by&.name %></td>
         <td>
